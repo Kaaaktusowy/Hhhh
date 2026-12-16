@@ -14,15 +14,27 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#121212">
+    <style>
+        .id_image_data {
+            background: linear-gradient(135deg, #1b2232 0%, #131824 100%);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .id_own_image {
+            background-image: none !important;
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+    </style>
 </head>
 <body>
     <div class="top_grid">
         <div class="action_grid">
-            <img src="https://i.imgur.com/aXIO2NG.png" class="back_img">
+            <img src="https://i.imgur.com/aXIO2NG.png" class="back_img" onerror="this.style.display='none'">
             <p onclick="sendTo('home')" class="back_text">Wróć</p>
         </div>
         <p class="title_text">mDowód</p>
-        <img src="https://i.imgur.com/VHNv1TC.png" class="help_img">
+        <img src="https://i.imgur.com/VHNv1TC.png" class="help_img" onerror="this.style.display='none'">
     </div>
 
     <div class="bottom_bar">
@@ -49,11 +61,11 @@
     <p class="time_text" id="time">16.12.2026</p>
 
     <div class="id_image_data">
-        <img draggable="false" class="id_image" src="https://i.imgur.com/Ssv8rps.jpeg">
+        <img draggable="false" class="id_image" src="https://i.imgur.com/Ssv8rps.jpeg" onerror="this.style.display='none'">
         <div class="inset"></div>
         <div class="id_own_image"></div>
-        <img draggable="false" src="https://i.imgur.com/I7oPp72.gif" class="flag_video">
-        <img draggable="false" src="https://i.imgur.com/EbBJWYb.gif" class="eagle_video">
+        <img draggable="false" src="https://i.imgur.com/I7oPp72.gif" class="flag_video" onerror="this.style.display='none'">
+        <img draggable="false" src="https://i.imgur.com/EbBJWYb.gif" class="eagle_video" onerror="this.style.display='none'">
         <p class="eagle_text">Rzeczpospolita<br>Polska</p>
         <div class="id_data_grid">
             <div class="data_holder">
@@ -81,7 +93,7 @@
 
     <div class="id_bottom">
         <div class="bottom_grid">
-            <img class="bottom_image" src="https://i.imgur.com/bdx9fzT.png">
+            <img class="bottom_image" src="https://i.imgur.com/bdx9fzT.png" onerror="this.style.display='none'">
             <p class="bottom_text" style="color: #17bf2d; font-size: 17px;">Dokument ważny</p>
         </div>
     </div>
@@ -89,28 +101,28 @@
     <div class="top-buttons">
         <button onclick="sendTo('qr')">
             <div class="icon-circle">
-                <img src="https://i.imgur.com/DGBsoYY.png" alt="Potwierdź">
+                <img src="https://i.imgur.com/DGBsoYY.png" alt="Potwierdź" onerror="this.style.display='none'">
             </div>
             <span>Potwierdź<br>swoje&nbsp;dane</span>
         </button>
 
         <button onclick="sendTo('moreid')">
             <div class="icon-circle">
-                <img src="https://i.imgur.com/2SPOxrW.png" alt="Dowód">
+                <img src="https://i.imgur.com/2SPOxrW.png" alt="Dowód" onerror="this.style.display='none'">
             </div>
             <span>Dane<br>dowodu<br>osobistego</span>
         </button>
 
         <button onclick="sendTo('pesel')">
             <div class="icon-circle">
-                <img src="https://i.imgur.com/aDXGRtB.png" alt="PESEL">
+                <img src="https://i.imgur.com/aDXGRtB.png" alt="PESEL" onerror="this.style.display='none'">
             </div>
             <span>Zastrzeż PESEL</span>
         </button>
 
         <button onclick="sendTo('shortcuts')">
             <div class="icon-circle">
-                <img src="https://i.imgur.com/KYGZHxe.png" alt="Więcej">
+                <img src="https://i.imgur.com/KYGZHxe.png" alt="Więcej" onerror="this.style.display='none'">
             </div>
             <span>Pozostałe skróty</span>
         </button>
@@ -154,7 +166,7 @@
         <div class="bottom_grid">
             <p class="bottom_text" style="color: var(--font); margin-left: 0px;">Twoje dodatkowe dane</p>
         </div>
-        <img class="action_arrow" src="https://i.imgur.com/lTxuUMF.png">
+        <img class="action_arrow" src="https://i.imgur.com/lTxuUMF.png" onerror="this.style.display='none'">
         <div class="additional_holder">
             <div class="additional_grid">
                 <p class="additional_title">Nazwisko rodowe</p>
