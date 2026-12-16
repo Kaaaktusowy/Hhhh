@@ -19,7 +19,7 @@
         .id_image_data {
             position: relative;
             display: grid;
-            grid-template-columns: 112px minmax(0, 1fr);
+            grid-template-columns: 124px minmax(0, 1fr);
             gap: 16px;
             align-items: start;
             padding: 18px 16px;
@@ -35,7 +35,7 @@
         .id_left_col {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
             z-index: 2;
         }
 
@@ -50,19 +50,19 @@
             border: 1px solid rgba(255, 255, 255, 0.16);
         }
 
-        .id_emblems_row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
         .id_image_data .flag_video {
             position: static;
-            width: 34px;
-            height: 22px;
+            width: 36px;
+            height: 24px;
             object-fit: cover;
             border-radius: 3px;
             flex-shrink: 0;
+        }
+
+        .id_eagle_row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .id_image_data .eagle_video {
@@ -78,6 +78,7 @@
             margin: 0;
             font-size: 11px;
             line-height: 1.2;
+            color: rgba(255, 255, 255, 0.78);
             z-index: 2;
         }
 
@@ -97,17 +98,19 @@
         .id_image_data .data_title {
             margin: 0;
             line-height: 1.2;
+            color: #ffffff;
             word-break: break-word;
         }
 
         .id_image_data .data_value {
             margin: 2px 0 0;
             line-height: 1.2;
+            color: rgba(255, 255, 255, 0.68);
         }
 
         @media (max-width: 360px) {
             .id_image_data {
-                grid-template-columns: 94px minmax(0, 1fr);
+                grid-template-columns: 112px minmax(0, 1fr);
                 gap: 12px;
                 padding: 14px 12px;
             }
@@ -150,11 +153,11 @@
     <div class="id_image_data">
         <div class="id_left_col">
             <div class="id_own_image" aria-hidden="true"></div>
-            <div class="id_emblems_row">
-                <img draggable="false" src="https://i.imgur.com/I7oPp72.gif" class="flag_video" alt="">
+            <img draggable="false" src="https://i.imgur.com/I7oPp72.gif" class="flag_video" alt="">
+            <div class="id_eagle_row">
                 <img draggable="false" src="https://i.imgur.com/EbBJWYb.gif" class="eagle_video" alt="">
+                <p class="eagle_text">Rzeczpospolita<br>Polska</p>
             </div>
-            <p class="eagle_text">Rzeczpospolita<br>Polska</p>
         </div>
 
         <div class="id_data_grid">
