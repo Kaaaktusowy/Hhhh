@@ -18,6 +18,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#121212">
     <style>
+        /* Górny pasek zawsze ponad przewijaną kartą */
+        .top_grid {
+            z-index: 20 !important;
+            background-color: #121212 !important;
+        }
+
         /* Jasne tło z imgur.com bez przyciemnienia i czarne napisy danych */
         .id_image_data {
             position: relative;
@@ -25,6 +31,7 @@
             max-width: 420px;
             aspect-ratio: 1 / 1.06;
             margin: 0 auto;
+            z-index: 1;
             font-family: "Inter", "Roboto", sans-serif;
         }
 
@@ -129,8 +136,10 @@
         }
 
         .id_bottom {
+            position: relative;
             max-width: 420px;
             margin-top: 0;
+            z-index: 2;
         }
     </style>
 </head>
