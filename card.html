@@ -3,6 +3,9 @@
 <head>
     <title>mObywatel</title>
     <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/card.css?v=1.2">
     <link rel="stylesheet" href="assets/main.css">
     <link rel="icon" type="image/x-icon" href="https://i.imgur.com/U7TRg0V.png">
@@ -19,12 +22,13 @@
         .id_image_data {
             position: relative;
             display: grid;
-            grid-template-columns: 124px minmax(0, 1fr);
-            gap: 16px;
+            grid-template-columns: 132px minmax(0, 1fr);
+            gap: 18px;
             align-items: start;
             padding: 18px 16px;
             border-radius: 16px;
             overflow: hidden;
+            font-family: "Inter", "Roboto", sans-serif;
         }
 
         .id_image_data .id_image,
@@ -35,7 +39,7 @@
         .id_left_col {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
             z-index: 2;
         }
 
@@ -52,10 +56,10 @@
 
         .id_image_data .flag_video {
             position: static;
-            width: 36px;
-            height: 24px;
+            width: 58px;
+            height: 36px;
             object-fit: cover;
-            border-radius: 3px;
+            border-radius: 4px;
             flex-shrink: 0;
         }
 
@@ -67,8 +71,8 @@
 
         .id_image_data .eagle_video {
             position: static;
-            width: 28px;
-            height: 32px;
+            width: 30px;
+            height: 34px;
             object-fit: contain;
             flex-shrink: 0;
         }
@@ -76,7 +80,9 @@
         .id_image_data .eagle_text {
             position: static;
             margin: 0;
+            font-family: "Inter", "Roboto", sans-serif;
             font-size: 11px;
+            font-weight: 500;
             line-height: 1.2;
             color: rgba(255, 255, 255, 0.78);
             z-index: 2;
@@ -86,7 +92,7 @@
             position: static;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
             min-width: 0;
             z-index: 2;
         }
@@ -97,22 +103,34 @@
 
         .id_image_data .data_title {
             margin: 0;
-            line-height: 1.2;
+            font-family: "Inter", "Roboto", sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
             color: #ffffff;
             word-break: break-word;
         }
 
         .id_image_data .data_value {
-            margin: 2px 0 0;
+            margin: 3px 0 0;
+            font-family: "Inter", "Roboto", sans-serif;
+            font-size: 12px;
+            font-weight: 400;
             line-height: 1.2;
             color: rgba(255, 255, 255, 0.68);
         }
 
         @media (max-width: 360px) {
             .id_image_data {
-                grid-template-columns: 112px minmax(0, 1fr);
-                gap: 12px;
+                grid-template-columns: 118px minmax(0, 1fr);
+                gap: 14px;
                 padding: 14px 12px;
+            }
+
+            .id_image_data .flag_video {
+                width: 52px;
+                height: 32px;
             }
         }
     </style>
