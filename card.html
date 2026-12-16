@@ -18,13 +18,17 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#121212">
     <style>
-        /* Czysty układ karty z nowym tłem z imgur.com */
+        /* Dopasowanie karty do proporcji tła z imgur.com */
         .id_image_data {
             position: relative;
             display: grid;
-            grid-template-columns: 132px minmax(0, 1fr);
-            gap: 18px;
+            grid-template-columns: 122px minmax(0, 1fr);
+            gap: 16px;
+            align-content: start;
             align-items: start;
+            width: 100%;
+            aspect-ratio: 0.92 / 1;
+            min-height: 360px;
             padding: 18px 16px;
             border-radius: 16px;
             overflow: hidden;
@@ -38,6 +42,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
             z-index: 0;
             pointer-events: none;
         }
@@ -46,7 +51,12 @@
             display: block !important;
             position: absolute;
             inset: 0;
-            background: rgba(12, 15, 22, 0.56);
+            background: linear-gradient(
+                135deg,
+                rgba(10, 14, 22, 0.72) 0%,
+                rgba(10, 14, 22, 0.56) 55%,
+                rgba(10, 14, 22, 0.44) 100%
+            );
             z-index: 1;
             pointer-events: none;
         }
@@ -62,21 +72,22 @@
         .id_image_data .id_own_image {
             position: static;
             width: 100%;
-            aspect-ratio: 3 / 4;
+            aspect-ratio: 0.82 / 1;
             height: auto;
             border-radius: 10px;
             background-image: none !important;
-            background-color: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.22);
+            background-color: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
         }
 
         .id_image_data .flag_video {
             position: static;
-            width: 58px;
-            height: 36px;
+            width: 64px;
+            height: 40px;
             object-fit: cover;
-            border-radius: 4px;
+            border-radius: 5px;
             flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
         }
 
         .id_eagle_row {
@@ -100,7 +111,8 @@
             font-size: 11px;
             font-weight: 500;
             line-height: 1.2;
-            color: rgba(255, 255, 255, 0.85);
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
             z-index: 2;
         }
 
@@ -108,8 +120,9 @@
             position: relative;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 13px;
             min-width: 0;
+            padding-top: 2px;
             z-index: 2;
         }
 
@@ -120,35 +133,39 @@
         .id_image_data .data_title {
             margin: 0;
             font-family: "Inter", "Roboto", sans-serif;
-            font-size: 16px;
-            font-weight: 600;
-            line-height: 1.25;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.2;
             letter-spacing: -0.01em;
             color: #ffffff;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
             word-break: break-word;
         }
 
         .id_image_data .data_value {
-            margin: 3px 0 0;
+            margin: 2px 0 0;
             font-family: "Inter", "Roboto", sans-serif;
             font-size: 12px;
-            font-weight: 400;
+            font-weight: 500;
             line-height: 1.2;
-            color: rgba(255, 255, 255, 0.76);
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+            color: rgba(255, 255, 255, 0.88);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
         }
 
         @media (max-width: 360px) {
             .id_image_data {
-                grid-template-columns: 118px minmax(0, 1fr);
-                gap: 14px;
+                grid-template-columns: 108px minmax(0, 1fr);
+                gap: 12px;
                 padding: 14px 12px;
             }
 
             .id_image_data .flag_video {
-                width: 52px;
-                height: 32px;
+                width: 56px;
+                height: 35px;
+            }
+
+            .id_image_data .data_title {
+                font-size: 15px;
             }
         }
     </style>
