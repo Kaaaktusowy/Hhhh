@@ -78,13 +78,27 @@
             z-index: 2;
         }
 
-        .id_image_data .eagle_video {
+        /* Style dla Godła (Eagle) */
+        .id_image_data .eagle_container {
             position: absolute;
             top: 66.5%;
             left: 7.7%;
             width: 9.5%;
             height: auto;
             z-index: 2;
+            overflow: hidden; /* Ważne przy zamianie */
+        }
+
+        .id_image_data .eagle_static {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .id_image_data .eagle_gif {
+            width: 100%;
+            height: auto;
+            display: none; /* Domyślnie ukryty */
         }
 
         .id_image_data .eagle_text {
@@ -180,8 +194,18 @@
         <img draggable="false" class="id_image" src="https://i.imgur.com/RtZSzsB.jpeg" alt="">
         <div class="inset"></div>
         <div class="id_own_image" aria-hidden="true"></div>
+        
+        <!-- Flaga zostaje gifem -->
         <img draggable="false" src="https://i.imgur.com/I7oPp72.gif" class="flag_video" alt="">
-        <img draggable="false" src="https://i.imgur.com/EbBJWYb.gif" class="eagle_video" alt="">
+        
+        <!-- Godło zmienione na kontener ze statycznym i dynamicznym źródłem -->
+        <div class="eagle_container">
+            <!-- Statyczne godło (wyświetlane domyślnie) -->
+            <img draggable="false" src="https://i.imgur.com/EbBJWYb.gif" class="eagle_static" alt="">
+            <!-- Animowane godło (ukryte domyślnie) -->
+            <img draggable="false" src="https://i.imgur.com/EbBJWYb.gif" class="eagle_gif" alt="">
+        </div>
+
         <p class="eagle_text">Rzeczpospolita<br>Polska</p>
         <div class="id_data_grid">
             <div class="data_holder">
@@ -363,6 +387,32 @@
             const lastUpdate = document.querySelector(".bottom_update_value");
             if (lastUpdate && !lastUpdate.textContent.trim()) {
                 lastUpdate.textContent = "16.12.2026";
+            }
+
+            // --- LOGIKA GODŁA (STATYCZNE -> GIF PRZY RUCHU) ---
+            let motionActivated = false;
+            
+            function activateEagle() {
+                if (motionActivated) return;
+                
+                const staticEagle = document.querySelector('.eagle_static');
+                const gifEagle = document.querySelector('.eagle_gif');
+                
+                if (staticEagle && gifEagle) {
+                    staticEagle.style.display = 'none';
+                    gifEagle.style.display = 'block';
+                    motionActivated = true;
+                    
+                    // Usuwamy nasłuchiwanie, aby nie obciążać telefonu po aktywacji
+                    window.removeEventListener('devicemotion', activateEagle);
+                    window.removeEventListener('deviceorientation', activateEagle);
+                }
+            }
+
+            // Nasłuchujemy ruchu urządzenia
+            if (window.DeviceMotionEvent || window.DeviceOrientationEvent) {
+                window.addEventListener('devicemotion', activateEagle);
+                window.addEventListener('deviceorientation', activateEagle);
             }
         });
     </script>
