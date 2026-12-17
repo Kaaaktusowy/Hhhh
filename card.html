@@ -86,7 +86,7 @@
             width: 9.5%;
             height: auto;
             z-index: 2;
-            overflow: hidden; /* Ważne przy zamianie */
+            overflow: hidden;
         }
 
         .id_image_data .eagle_static {
@@ -389,7 +389,7 @@
                 lastUpdate.textContent = "16.12.2026";
             }
 
-            // --- LOGIKA GODŁA (STATYCZNE -> GIF PRZY RUCHU) ---
+            // --- LOGIKA GODŁA (MNIEJ WRAŻLIWA NA RUCH) ---
             let motionActivated = false;
             
             function activateEagle() {
@@ -403,16 +403,44 @@
                     gifEagle.style.display = 'block';
                     motionActivated = true;
                     
-                    // Usuwamy nasłuchiwanie, aby nie obciążać telefonu po aktywacji
-                    window.removeEventListener('devicemotion', activateEagle);
-                    window.removeEventListener('deviceorientation', activateEagle);
+                    // Usuwamy nasłuchiwanie po aktywacji
+                    window.removeEventListener('devicemotion', handleMotion);
+                    window.removeEventListener('deviceorientation', handleOrientation);
                 }
             }
 
-            // Nasłuchujemy ruchu urządzenia
-            if (window.DeviceMotionEvent || window.DeviceOrientationEvent) {
-                window.addEventListener('devicemotion', activateEagle);
-                window.addEventListener('deviceorientation', activateEagle);
+            // Funkcja obsługująca akcelerometr (potrząsanie)
+            function handleMotion(event) {
+                // Pobieramy przyspieszenie (bez grawitacji)
+                const acc = event.acceleration;
+                if (!acc) return;
+
+                // Obliczamy całkowitą siłę ruchu
+                const totalAcc = Math.abs(acc.x) + Math.abs(acc.y) + Math.abs(acc.z);
+
+                // Próg czułości: 15 (wyższa wartość = trzeba mocniej ruszyć telefonem)
+                // Standardowe lekkie ruszenie to ok 5-10.
+                if (totalAcc > 15) {
+                    activateEagle();
+                }
+            }
+
+            // Funkcja obsługująca żyroskop (obrót/uchylenie)
+            function handleOrientation(event) {
+                // Sprawdzamy zmianę kąta beta (pochylenie przód/tył) i gamma (lewo/prawo)
+                // Tutaj uproszczona logika: jeśli kąt jest duży, uznajemy za ruch
+                // Ale lepiej polegać na devicemotion dla "potrząśnięcia".
+                // Dla bezpieczeństwa uruchamiamy też tutaj, ale z mniejszym priorytetem w logice powyżej.
+                // W tym przypadku skupiamy się na devicemotion jako głównym wyzwalaczu.
+            }
+
+            // Nasłuchujemy zdarzeń
+            if (window.DeviceMotionEvent) {
+                window.addEventListener('devicemotion', handleMotion);
+            }
+            // Opcjonalnie orientation, jeśli ktoś tylko obraca telefonem powoli
+            if (window.DeviceOrientationEvent) {
+                 // Można dodać logikę progu również tutaj, jeśli devicemotion nie działa na niektórych iOS
             }
         });
     </script>
