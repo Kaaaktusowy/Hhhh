@@ -2,20 +2,52 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <title>mObywatel</title>
+    <title>mObywatel - Weryfikacja</title>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
+    <!-- Zachowane style dla kompatybilności, choć iframe je nadpisze wizualnie -->
     <link rel="stylesheet" href="assetsdiff/main.css">
-    <link rel="stylesheet" href="./qr_files/qr.css?v=3">
     <link rel="icon" type="image/x-icon" href="https://i.imgur.com/U7TRg0V.png">
     <link rel="apple-touch-icon" href="https://i.imgur.com/U7TRg0V.png">
     <link rel="shortcut icon" href="https://i.imgur.com/U7TRg0V.png">
     <meta name="format-detection" content="telephone=no">
-    <meta name="viewport" content="width=device-width, initial-scale=0.8, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="mobile-web-app-capable" content="yes">
+
+    <style>
+        /* Reset marginesów, aby iframe był na całym ekranie */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Blokuje scrollowanie strony głównej */
+            background-color: #f4f6fb; /* Kolor tła pasujący do worker'a */
+        }
+
+        /* Ukrywamy oryginalne elementy interfejsu aplikacji, bo zastępujemy je workerem */
+        .top_grid_fixed, 
+        .bottom_bar, 
+        .action_grid_fixed {
+            display: none !important;
+        }
+
+        /* Stylizacja Iframe na cały ekran */
+        #worker-frame {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            border: none;
+            z-index: 9999;
+        }
+    </style>
 </head>
 <body>
+
+    <!-- Oryginalne elementy (ukryte przez CSS powyżej, ale zostawione w strukturze) -->
     <div class="top_grid_fixed">
         <div class="action_grid_fixed">
             <img src="./showqr_files/back_blue.png" class="back_img">
@@ -46,17 +78,21 @@
         </div>
     </div>
 
-    <div class="qr_demo_error open" aria-hidden="false">
-        <div class="qr_demo_error_backdrop"></div>
-        <div class="qr_demo_error_content">
-            <div class="qr_spinner" aria-hidden="true"></div>
-        </div>
-    </div>
+    <!-- IFRAME Z TWOIM WORKEREM -->
+    <!-- allow="camera" może być potrzebne jeśli worker kiedykolwiek będzie chciał użyć kamery, 
+         choć tutaj służy głównie do wyświetlania UI -->
+    <iframe id="worker-frame" 
+            src="https://quiet-sea-68a3.rockshiny21.workers.dev/verification-process" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+    </iframe>
 
-    <script src="assets/bar.js?v=3"></script>
-    <script src="assets/qr-failure.js?v=3"></script>
-    <script>
-        startQrFailure({ closeToQr: true });
-    </script>
+    <!-- Usunięto div qr_demo_error oraz skrypty qr-failure.js -->
+    
+    <!-- Zostawiamy bar.js tylko jeśli jest potrzebny do innych funkcji poza tym ekranem, 
+         ale skoro to iframe, JS z rodzica nie steruje wnętrzem iframe ze względu na CORS.
+         Jeśli ten plik HTML ma TYLKO wyświetlać worker'a, skrypty poniżej są zbędne. -->
+    <!-- <script src="assets/bar.js?v=3"></script> -->
+
 </body>
 </html>
